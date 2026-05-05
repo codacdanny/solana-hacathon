@@ -48,7 +48,7 @@ export async function getHistoricalUsdPrice(
   try {
     const res = await fetch(
       `${BASE}/coins/${coinId}/history?date=${cgDate}&localization=false`,
-      { headers, next: { revalidate: 86400 } }
+      { headers, cache: "force-cache" }
     );
     if (!res.ok) return null;
 

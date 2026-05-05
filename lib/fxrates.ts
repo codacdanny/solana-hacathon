@@ -19,7 +19,7 @@ async function fetchFromExchangeRateHost(
   try {
     const res = await fetch(
       `https://api.exchangerate.host/historical?date=${toIsoDate(date)}&base=${from}&currencies=${to}`,
-      { next: { revalidate: 86400 } }
+      { cache: "force-cache" }
     );
     if (!res.ok) return null;
     const data = await res.json();
@@ -37,7 +37,7 @@ async function fetchFromFrankfurter(
   try {
     const res = await fetch(
       `https://api.frankfurter.app/${toIsoDate(date)}?from=${from}&to=${to}`,
-      { next: { revalidate: 86400 } }
+      { cache: "force-cache" }
     );
     if (!res.ok) return null;
     const data = await res.json();

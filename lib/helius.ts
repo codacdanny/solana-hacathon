@@ -43,7 +43,7 @@ export async function fetchTransactions(
 
   const res = await fetch(
     `${HELIUS_BASE}/addresses/${wallet}/transactions?${params}`,
-    { next: { revalidate: 0 } }
+    { cache: "no-store" }
   );
 
   if (!res.ok) {
